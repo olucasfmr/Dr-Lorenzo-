@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fbf8f5;
+  --color-marble: #f4eee9;
+  --color-blush: #e9ded8;
+  --color-nude: #d5c4bc;
+  --color-rose: #c9b0a3;
+  --color-sand: #8a6548;
+  --color-cocoa: #6b4c35;
+  --color-ink: #3f3128;
+  --color-muted: #6e6058;
+
+  --font-serif: var(--font-cormorant), "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  --shadow-soft: 0 18px 40px -18px rgb(63 49 40 / 0.25);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Tailwind 4 deixa botões com cursor padrão; tudo que é clicável mostra a mãozinha. */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.marble {
+  background-color: var(--color-marble);
+  background-image:
+    radial-gradient(120% 60% at 10% 20%, rgb(255 255 255 / 0.7), transparent 60%),
+    radial-gradient(80% 50% at 90% 70%, rgb(213 196 188 / 0.35), transparent 70%),
+    repeating-linear-gradient(115deg, transparent 0 38px, rgb(176 137 106 / 0.05) 38px 39px);
+}
+
+/* Com movimento permitido, o hero fica oculto até o GSAP animá-lo (sem piscar).
+   A animação de segurança revela tudo após 3s se o JS não rodar. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(#hero-title, #inicio [data-anim="fade"], #inicio [data-anim="portrait"]) {
+    visibility: hidden;
+    animation: reveal-fallback 0s 3s forwards;
+  }
+}
+
+@keyframes reveal-fallback {
+  to {
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
