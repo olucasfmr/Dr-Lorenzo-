@@ -31,14 +31,14 @@ export function Contact() {
               href={doctor.instagram}
               target="_blank"
               rel="noopener"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-cream/80 px-6 py-3 text-sm font-medium text-cocoa ring-1 ring-cocoa/25 transition-colors hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cocoa"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-cream/80 px-6 py-3 text-sm font-medium text-cocoa ring-1 ring-cocoa/25 transition-[color,background-color,scale] duration-200 ease-press active:scale-[0.97] hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cocoa"
             >
               <Icon name="instagram" className="size-4" />
               {doctor.instagramHandle}
             </a>
           </div>
         </div>
-        <Placeholder label="Mapa da clínica" ratio="16/9" className="rounded-3xl shadow-soft lg:aspect-[4/3]" />
+        <Placeholder label="Mapa da clínica" ratio="16/9" className="rounded-3xl lg:aspect-[4/3]" />
       </div>
     </section>
   );

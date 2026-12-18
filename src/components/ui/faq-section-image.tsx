@@ -1,9 +1,7 @@
 "use client";
 
 // Adaptado do bloco "FAQ Section with Image" (21st.dev).
-// Mudanças: paleta e tipografia do site, placeholders no lugar das fotos
-// (a foto entra por cima quando `src` existir), sem estado de carregamento,
-// contraste AA nas perguntas fechadas e alvos de toque de 44px.
+// A foto entra por cima do placeholder quando `src` existir.
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
@@ -58,7 +56,7 @@ export function FaqSection({ id, title, items, cta, defaultOpenIndex = 0, classN
         </h2>
 
         <div className="mt-12 grid gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-14 lg:mt-14 lg:gap-20">
-          <div data-anim="reveal" className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-soft md:aspect-[4/5]">
+          <div data-anim="reveal" className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl md:aspect-[4/5]">
             {items.map((item, index) => {
               const active = index === shownIndex;
               return (
@@ -104,7 +102,7 @@ export function FaqSection({ id, title, items, cta, defaultOpenIndex = 0, classN
                         onClick={() => toggle(index)}
                         onKeyDown={(event) => onKeyDown(event, index)}
                         className={cn(
-                          "min-h-11 w-full rounded-sm py-3 pl-5 pr-2 text-left font-serif text-xl font-semibold transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cocoa lg:text-2xl",
+                          "min-h-11 w-full rounded-sm py-3 pl-5 pr-2 text-left font-serif text-xl font-semibold transition-colors duration-300 active:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cocoa lg:text-2xl",
                           open ? "text-ink" : "text-muted hover:text-cocoa",
                         )}
                       >

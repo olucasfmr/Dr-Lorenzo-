@@ -57,8 +57,8 @@ export function Tabs({
               aria-controls={`${base}-panel-${t.id}`}
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(i)}
-              className={`min-h-11 rounded-md px-7 py-2.5 font-serif text-base font-semibold transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cocoa ${
-                selected ? "bg-rose text-ink shadow-soft" : "bg-white text-ink/80 ring-1 ring-cocoa/10 hover:bg-blush"
+              className={`min-h-11 rounded-md px-7 py-2.5 font-serif text-base font-semibold transition-[color,background-color,scale] duration-200 ease-press active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cocoa ${
+                selected ? "bg-rose text-ink" : "bg-white text-ink/80 ring-1 ring-cocoa/10 hover:bg-blush"
               }`}
             >
               {t.label}

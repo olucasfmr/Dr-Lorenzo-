@@ -37,6 +37,8 @@ export function Cinematic({ children }: { children: ReactNode }) {
             SplitText.create(heroTitle, {
               type: "lines",
               mask: "lines",
+              // Mantém o espaço inseparável de "revelar a" para o "a" não ficar sozinho na linha.
+              reduceWhiteSpace: false,
               autoSplit: true,
               onSplit: (self) =>
                 gsap.from(self.lines, { yPercent: 110, duration: 1.3, stagger: 0.14, ease: EASE, delay: 0.15 }),

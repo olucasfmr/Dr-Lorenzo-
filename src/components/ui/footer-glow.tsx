@@ -1,7 +1,5 @@
 // Adaptado do bloco "FooterGlow" do Mvpblocks (mvpblocks.com).
-// Mudanças: dados por props, paleta do site no lugar do rose/preto, vidro em
-// Tailwind (sem styled-jsx), ícones de marca próprios, alvos de toque de 44px
-// no celular e respiro inferior para o botão flutuante do WhatsApp.
+// O respiro inferior evita que o botão flutuante do WhatsApp cubra o rodapé.
 
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
@@ -30,7 +28,7 @@ type FooterGlowProps = {
 };
 
 const linkClass =
-  "inline-flex min-h-11 items-center gap-2 rounded text-[0.95rem] text-cream/75 transition-colors duration-200 hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream sm:min-h-0";
+  "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded text-[0.95rem] text-cream/75 transition-colors duration-200 hover:text-cream active:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream md:justify-start";
 
 const externalProps = { target: "_blank", rel: "noopener" } as const;
 
@@ -64,7 +62,7 @@ function FooterGlow({ brand, description, details, socials, columns, legal, clas
                   href={s.href}
                   {...externalProps}
                   aria-label={s.label}
-                  className="grid size-11 place-items-center rounded-full text-rose ring-1 ring-cream/20 transition-colors duration-200 hover:bg-cream hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream"
+                  className="grid size-11 place-items-center rounded-full text-rose ring-1 ring-cream/20 transition-[color,background-color,scale] duration-200 ease-press active:scale-[0.97] hover:bg-cream hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream"
                 >
                   {s.icon}
                 </a>
@@ -76,8 +74,8 @@ function FooterGlow({ brand, description, details, socials, columns, legal, clas
         <nav aria-label="Rodapé" className="flex w-full flex-col gap-9 text-center md:w-auto md:flex-row md:justify-end md:text-left">
           {columns.map((col) => (
             <div key={col.title}>
-              <h2 className="mb-3 text-xs font-semibold uppercase tracking-widest text-rose">{col.title}</h2>
-              <ul className="space-y-0 sm:space-y-2">
+              <h2 className="mb-3 text-sm font-semibold text-rose">{col.title}</h2>
+              <ul className="space-y-0">
                 {col.links.map((l) => (
                   <li key={l.label}>
                     {l.procedure ? (
@@ -97,7 +95,7 @@ function FooterGlow({ brand, description, details, socials, columns, legal, clas
         </nav>
       </div>
 
-      <p className="relative mt-10 px-5 text-center text-xs text-cream/70">{legal}</p>
+      <p className="relative mt-10 px-5 text-center text-sm text-cream/70">{legal}</p>
     </footer>
   );
 }

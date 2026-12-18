@@ -26,7 +26,7 @@ export function About() {
               </li>
             ))}
           </ul>
-          <p className="mt-8 text-xs uppercase tracking-[0.2em] text-muted">{doctor.registry}</p>
+          <p className="mt-8 text-sm text-muted">{doctor.registry}</p>
         </div>
       </div>
     </section>

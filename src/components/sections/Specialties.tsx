@@ -28,9 +28,9 @@ function ProcedurePanel({ p }: { p: Procedure }) {
       />
       <ul className="grid gap-6 md:grid-cols-3">
         {p.areas.map((a) => (
-          <li key={a.title} className="flex flex-col items-center rounded-2xl bg-white/90 px-6 pb-8 pt-8 text-center shadow-soft ring-1 ring-cocoa/5">
+          <li key={a.title} className="flex flex-col items-center rounded-2xl bg-white/90 px-6 pb-8 pt-8 text-center ring-1 ring-cocoa/10">
             <Placeholder label={a.image} ratio="1/1" className="w-28 rounded-full ring-4 ring-cream" />
-            <h4 className="mt-5 font-serif text-xl font-semibold text-ink">{a.title}</h4>
+            <h3 className="mt-5 font-serif text-xl font-semibold text-ink">{a.title}</h3>
             <p className="mt-2 text-[0.85rem] leading-relaxed text-muted">{a.text}</p>
           </li>
         ))}

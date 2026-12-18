@@ -22,7 +22,7 @@ export function Results() {
           </li>
         ))}
       </ul>
-      <p className="mx-auto mt-8 max-w-xl px-5 text-center text-xs leading-relaxed text-muted">{results.disclaimer}</p>
+      <p className="mx-auto mt-8 max-w-xl px-5 text-center text-sm leading-relaxed text-muted">{results.disclaimer}</p>
     </section>
   );
 }

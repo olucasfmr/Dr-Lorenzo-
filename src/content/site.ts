@@ -44,7 +44,7 @@ export const site = {
     method: {
       label: "Método Z",
       items: [
-        { id: "metodo", title: "O Método Z", description: "O protocolo exclusivo em quatro etapas.", href: "#metodo-z" },
+        { id: "metodo", title: "O Método Z", description: "O protocolo do Dr. Lorenzo, em quatro etapas.", href: "#metodo-z" },
         { id: "doutor", title: "Sobre o Dr. Lorenzo", description: "Formação, olhar e atendimento.", href: "#sobre" },
       ],
     },
@@ -52,7 +52,7 @@ export const site = {
   },
 
   footer: {
-    description: "Harmonização facial com assinatura. O Método Z realça o que já é seu, com naturalidade e elegância.",
+    description: "Full Face, Botox e Z-Lips, planejados pelo Método Z.",
     doctorLinks: [
       { label: "Método Z", href: "#metodo-z" },
       { label: "Sobre", href: "#sobre" },
@@ -66,7 +66,7 @@ export const site = {
   },
 
   hero: {
-    titleStart: "A arte de revelar a",
+    titleStart: "A arte de revelar\u00A0a",
     titleAccent: "sua melhor versão.",
     text: "Harmonização facial com assinatura. Cada traço planejado com precisão para realçar o que já é seu, com naturalidade e elegância.",
     cta: "Agendar avaliação",
@@ -76,10 +76,10 @@ export const site = {
   },
 
   serviceCards: [
-    { icon: "full-face", title: "Full Face", text: "Harmonização completa, pensada para o equilíbrio do rosto inteiro.", href: "#especialidades" },
-    { icon: "botox", title: "Botox", text: "Suaviza linhas de expressão preservando a naturalidade dos movimentos.", href: "#especialidades" },
-    { icon: "z-lips", title: "Z-Lips", text: "Lábios desenhados sob medida, com contorno e volume proporcionais.", href: "#especialidades" },
-    { icon: "metodo", title: "Método Z", text: "O protocolo exclusivo que guia cada etapa do seu tratamento.", href: "#metodo-z" },
+    { icon: "full-face", procedure: "full-face" as ProcedureId, title: "Full Face", text: "Harmonização completa, pensada para o equilíbrio do rosto inteiro.", href: "#especialidades" },
+    { icon: "botox", procedure: "botox" as ProcedureId, title: "Botox", text: "Suaviza linhas de expressão preservando a naturalidade dos movimentos.", href: "#especialidades" },
+    { icon: "z-lips", procedure: "z-lips" as ProcedureId, title: "Z-Lips", text: "Lábios desenhados sob medida, com contorno e volume proporcionais.", href: "#especialidades" },
+    { icon: "metodo", title: "Método Z", text: "Guia cada etapa do tratamento, da avaliação ao retorno.", href: "#metodo-z" },
   ],
 
   results: {
@@ -95,7 +95,7 @@ export const site = {
 
   specialties: {
     title: "Especialidades",
-    subtitle: "Cuidados exclusivos para a sua beleza",
+    subtitle: "Escolha o procedimento e veja as áreas tratadas.",
   },
 
   procedures: [
@@ -149,7 +149,7 @@ export const site = {
   method: {
     eyebrow: "Protocolo exclusivo",
     title: "Método Z",
-    text: "Mais que uma técnica, um olhar. O Método Z une ciência, planejamento e sensibilidade estética em quatro etapas.",
+    text: "O Método Z organiza o tratamento em quatro etapas, da primeira conversa ao retorno.",
     // PROVISÓRIO: etapas a confirmar com o Dr. Lorenzo
     steps: [
       { title: "Avaliação", text: "Uma conversa sem pressa e a análise detalhada das proporções do seu rosto." },
@@ -164,7 +164,7 @@ export const site = {
     title: "Dr. Lorenzo Zachariades",
     text: [
       "Especialista em Harmonização Facial, o Dr. Lorenzo dedica seu trabalho a resultados que respeitam a individualidade de cada rosto.",
-      "Criador do Método Z, atende em Salvador com um protocolo exclusivo que alia técnica apurada a um atendimento próximo e reservado.",
+      "Criador do Método Z, atende em Salvador com técnica apurada e um atendimento próximo e reservado.",
     ],
     // PROVISÓRIO: formação a confirmar
     credentials: ["Especialista em Harmonização Orofacial", "Criador do Método Z", "Atendimento em Salvador, BA"],
@@ -192,13 +192,13 @@ export const site = {
       { image: "Foto · Resultado duradouro", q: "Quanto tempo duram os resultados?", a: "Varia conforme o procedimento e o organismo. Em geral, o Botox dura de 4 a 6 meses e os preenchimentos de 12 a 18 meses." },
       { image: "Foto · Pós-procedimento", q: "Preciso de tempo de recuperação?", a: "Na maioria dos casos, você retoma a rotina no mesmo dia. Pequenos inchaços podem surgir nos primeiros dias." },
       { image: "Foto · Naturalidade", q: "O resultado fica artificial?", a: "O Método Z parte das suas proporções naturais. O objetivo é realçar, nunca transformar." },
-      { image: "Foto · Consultório", q: "Como agendar uma avaliação?", a: "Pelo WhatsApp. A equipe responde com os horários disponíveis e as orientações para a consulta." },
+      { image: "Foto · Consultório", q: "Como agendar uma avaliação?", a: "Pelo WhatsApp. A resposta traz os horários disponíveis e as orientações para a consulta." },
     ],
   },
 
   contact: {
     title: "Agende sua avaliação",
-    text: "Atendimento exclusivo e com hora marcada em Salvador.",
+    text: "Atendimento com hora marcada em Salvador.",
     // PROVISÓRIO: endereço e horário
     address: "Endereço em breve · Salvador, BA",
     hours: "Segunda a sexta, 9h às 19h · Sábado, 9h às 13h",

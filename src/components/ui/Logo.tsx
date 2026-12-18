@@ -1,6 +1,6 @@
 export function Logo({ className = "" }: { className?: string }) {
   return (
-    <a href="#inicio" aria-label="Dr. Lorenzo Zachariades, início" className={`flex items-center gap-2.5 text-cocoa ${className}`}>
+    <a href="#inicio" aria-label="Dr. Lorenzo Zachariades, início" className={`flex items-center gap-2.5 rounded-sm text-cocoa active:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current ${className}`}>
       <svg viewBox="0 0 48 48" aria-hidden="true" className="size-11 shrink-0" fill="none" stroke="currentColor" strokeWidth={1}>
         <path d="M24 2.5 45.5 24 24 45.5 2.5 24Z" />
         <path d="M24 7 41 24 24 41 7 24Z" strokeOpacity={0.45} />

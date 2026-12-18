@@ -2,9 +2,6 @@
 
 // Adaptado de Prestige UI (prestigeui.com), MIT License.
 // Fonte: https://github.com/vora-aryan/Prestige-UI/blob/main/components/prestigeui/navbar-mega.tsx
-// Mudanças: logo centralizada, menus mega dos dois lados, paleta e tipografia do site,
-// itens com ação ao selecionar, menu mobile com botão de agendamento e animações
-// em GSAP (padrão do site) no lugar de motion.
 
 import * as React from "react";
 import gsap from "gsap";
@@ -57,7 +54,7 @@ const SIZE_TRANSITION =
   "width 500ms cubic-bezier(0.65, 0, 0.35, 1), height 500ms cubic-bezier(0.65, 0, 0.35, 1)";
 
 const linkClass =
-  "relative inline-flex h-10 items-center gap-1 px-3 text-[0.82rem] font-medium tracking-wide transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cocoa rounded-full";
+  "relative inline-flex h-10 items-center gap-1 px-3 text-[0.82rem] font-medium tracking-wide transition-colors duration-150 active:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cocoa rounded-full";
 
 // Mede o conteúdo para o painel animar largura e altura reais (sem distorcer texto).
 function Measure({ onSize, children }: { onSize: (size: { width: number; height: number }) => void; children: React.ReactNode }) {
@@ -116,7 +113,7 @@ function MenuPanel({ menu, onChoose }: { menu: NavMenu; onChoose: () => void }) 
                 item.onSelect?.();
                 onChoose();
               }}
-              className="group flex items-start gap-3 rounded-xl p-3 transition-colors duration-150 hover:bg-blush/70 focus-visible:bg-blush/70 focus-visible:outline-2 focus-visible:outline-cocoa"
+              className="group flex items-start gap-3 rounded-xl p-3 transition-colors duration-150 hover:bg-blush/70 active:bg-blush focus-visible:bg-blush/70 focus-visible:outline-2 focus-visible:outline-cocoa"
             >
               <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-blush text-cocoa transition-colors duration-150 group-hover:bg-cocoa group-hover:text-cream">
                 <item.icon className="size-[18px]" strokeWidth={1.5} />
@@ -131,14 +128,14 @@ function MenuPanel({ menu, onChoose }: { menu: NavMenu; onChoose: () => void }) 
       </ul>
       {menu.aside ? (
         <div className="w-44 border-l border-cocoa/10 py-3 pl-5 pr-2">
-          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-sand">{menu.aside.title}</p>
+          <p className="text-sm font-semibold text-sand">{menu.aside.title}</p>
           <ul className="mt-3 flex flex-col gap-2.5">
             {menu.aside.links.map((link) => (
               <li key={link.label}>
                 <a
                   href={link.href}
                   onClick={onChoose}
-                  className="group inline-flex items-center gap-1 text-[0.88rem] text-ink/80 transition-colors duration-150 hover:text-cocoa focus-visible:underline focus-visible:outline-none"
+                  className="group inline-flex items-center gap-1 text-[0.88rem] text-ink/80 transition-colors duration-150 hover:text-cocoa active:opacity-70 focus-visible:underline focus-visible:outline-none"
                 >
                   {link.label}
                   <ArrowUpRight className="size-3.5 text-sand opacity-0 transition-opacity duration-150 group-hover:opacity-100" strokeWidth={1.75} />
@@ -423,7 +420,7 @@ function NavbarMega({
             aria-expanded={mobileOpen}
             aria-controls={mobileOpen ? "menu-mobile" : undefined}
             onClick={() => setMobileOpen((value) => !value)}
-            className="grid size-11 cursor-pointer place-items-center rounded-full text-cocoa ring-1 ring-cocoa/20 transition-transform active:scale-[0.97] lg:hidden"
+            className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-cocoa ring-1 ring-cocoa/20 transition-transform duration-200 ease-press active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cocoa lg:hidden"
           >
             {mobileOpen ? <X className="size-5" strokeWidth={1.5} /> : <Menu className="size-5" strokeWidth={1.5} />}
           </button>

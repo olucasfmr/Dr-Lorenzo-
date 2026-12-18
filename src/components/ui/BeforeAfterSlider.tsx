@@ -48,14 +48,14 @@ export function BeforeAfterSlider({
       onPointerUp={() => (dragging.current = false)}
       onPointerCancel={() => (dragging.current = false)}
       onLostPointerCapture={() => (dragging.current = false)}
-      className="relative cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-3xl shadow-soft"
+      className="relative cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-3xl"
     >
       <Placeholder label={after} ratio="4/5" className="!items-end !justify-end p-6" />
       <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - value}% 0 0)` }}>
         <Placeholder label={before} ratio="4/5" className="!items-end !justify-start p-6 !from-marble !via-blush !to-nude" />
       </div>
-      <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-cream/85 px-3 py-1 text-[0.7rem] font-medium uppercase tracking-[0.18em] text-cocoa">Antes</span>
-      <span className="pointer-events-none absolute right-4 top-4 rounded-full bg-cocoa/85 px-3 py-1 text-[0.7rem] font-medium uppercase tracking-[0.18em] text-cream">Depois</span>
+      <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-cream/85 px-3 py-1 text-[0.8125rem] font-medium text-cocoa">Antes</span>
+      <span className="pointer-events-none absolute right-4 top-4 rounded-full bg-cocoa/85 px-3 py-1 text-[0.8125rem] font-medium text-cream">Depois</span>
       <div className="pointer-events-none absolute inset-y-0 w-px bg-cream" style={{ left: `${value}%` }} />
       <div
         role="slider"

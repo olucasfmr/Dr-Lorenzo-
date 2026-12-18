@@ -15,6 +15,7 @@
   --font-sans: var(--font-inter), system-ui, sans-serif;
 
   --shadow-soft: 0 18px 40px -18px rgb(63 49 40 / 0.25);
+  --ease-press: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 html {

@@ -23,7 +23,7 @@ export function Button({
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener" } : {})}
-      className={`inline-flex min-h-11 items-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-wide transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cocoa ${styles} ${className}`}
+      className={`inline-flex min-h-11 items-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-wide transition-[color,background-color,scale] duration-200 ease-press active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cocoa ${styles} ${className}`}
     >
       {icon && <Icon name="whatsapp" className="size-4" />}
       {children}

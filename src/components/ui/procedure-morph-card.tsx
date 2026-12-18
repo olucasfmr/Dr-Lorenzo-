@@ -1,22 +1,7 @@
 "use client";
 
-/**
- * Card de procedimento com duas faces, adaptado do "Reading Morph Card"
- * (21st.dev). Em repouso: imagem escura em tela cheia, nome e chamada no topo,
- * botão de agendar translúcido e números embaixo. Ao passar o mouse, focar
- * pelo teclado ou tocar, o card clareia: a imagem vira um quadro com carrossel,
- * o nome desce e cresce, o botão vira sólido e a descrição aparece.
- *
- * Como funciona: as duas faces existem no DOM como layouts invisíveis
- * ("ghosts"), cujas caixas são medidas; cada camada visível é levada de uma
- * caixa à outra por uma única mola. Cada texto tem duas tintas (clara e
- * escura) recortadas na borda do quadro, para não perder contraste no meio do
- * caminho. Com prefers-reduced-motion, a troca é instantânea.
- *
- * Mudanças em relação ao original: paleta e fontes do site, placeholders no
- * lugar das fotos, botão como link de agendamento, textos em português e
- * indicações abaixo da descrição.
- */
+// Adaptado do "Reading Morph Card" (21st.dev).
+// As duas faces são medidas em cópias invisíveis e uma mola leva cada camada de uma caixa à outra.
 
 import * as React from "react";
 import { Placeholder } from "./Placeholder";
@@ -116,7 +101,7 @@ const css =
   ".pmc-syn{font-size:14px;line-height:1.55;margin:12px 0 0;color:var(--color-muted)}" +
   ".pmc-syn p{margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}" +
   ".pmc-ind{margin-top:8px;font-size:13px;line-height:1.5;color:var(--color-ink)}" +
-  ".pmc-ind b{font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:var(--color-cocoa);margin-right:6px}" +
+  ".pmc-ind b{font-weight:600;color:var(--color-cocoa);margin-right:6px}" +
   ".pmc-gs{display:inline-block;vertical-align:top}" +
   ".pmc-sv{display:block;font-family:var(--font-serif);font-weight:600;font-size:20px;line-height:1.15;white-space:nowrap}" +
   ".pmc-sl{display:block;font-size:12px;line-height:1.3;margin-top:3px;white-space:nowrap}" +
@@ -134,13 +119,15 @@ const css =
   // Em repouso, um véu cor de cacau garante contraste do texto claro sobre o placeholder rosé.
   ".pmc-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgb(42 31 26 / .78) 0%,rgb(63 49 40 / .5) 45%,rgb(42 31 26 / .85) 100%)}" +
   ".pmc-ctl{position:absolute;inset:0;pointer-events:none}" +
-  ".pmc-arrow{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:999px;border:1px solid rgb(255 255 255 / .5);background:rgb(63 49 40 / .35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;transition:background-color .2s}" +
+  ".pmc-arrow{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:999px;border:1px solid rgb(255 255 255 / .5);background:rgb(63 49 40 / .35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;transition:background-color .2s,scale .16s cubic-bezier(.23,1,.32,1)}" +
+  ".pmc-arrow:active,.pmc-btn:active{scale:.97}" +
   ".pmc-arrow:hover{background:rgb(63 49 40 / .6)}" +
   ".pmc-arrow svg{width:16px;height:16px;display:block}" +
-  ".pmc-dots{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:flex}" +
-  ".pmc-dot{width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}" +
-  ".pmc-dot::before{content:'';width:7px;height:7px;border-radius:999px;background:rgb(63 49 40 / .35);transition:background-color .3s}" +
-  ".pmc-dot[aria-current=true]::before{background:var(--color-cocoa)}" +
+  ".pmc-dots{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex}" +
+  ".pmc-dot{width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}" +
+  ".pmc-dot::before{content:'';width:7px;height:7px;border-radius:999px;background:var(--color-muted);box-shadow:0 0 0 1.5px rgb(251 248 245 / .7);transition:background-color .2s,width .25s cubic-bezier(.23,1,.32,1)}" +
+  ".pmc-dot[aria-current=true]::before{width:18px;background:var(--color-cocoa)}" +
+  "@media (prefers-reduced-motion:reduce){.pmc-dot::before,.pmc-arrow{transition:none}}" +
   ".pmc-btn{position:absolute;left:0;top:0;border-radius:999px;font-size:14px;font-weight:500;line-height:1;white-space:nowrap;display:grid;place-items:center;overflow:hidden;text-decoration:none;z-index:3}" +
   ".pmc-btn>.pmc-glass{position:absolute;inset:0;border-radius:inherit;background:rgb(255 255 255 / .16);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .4);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2)}" +
   ".pmc-btn>.pmc-solid{position:absolute;inset:0;border-radius:inherit;background:var(--color-cocoa);transition:background-color .3s}" +
@@ -198,7 +185,7 @@ export function ProcedureMorphCard({
   const n = Math.max(scenes.length, 1);
   const shownStats = stats.filter((s) => !s.restOnly);
 
-  // ---- desenha um quadro a partir dos valores atuais da mola ----
+  // Desenha um quadro a partir dos valores atuais da mola.
   const draw = React.useCallback(() => {
     const g = geo.current;
     const L = live.current;
@@ -294,7 +281,7 @@ export function ProcedureMorphCard({
     }
   }, [n, stats]);
 
-  // ---- mede as duas faces invisíveis ----
+  // Mede as duas faces invisíveis.
   const measure = React.useCallback(() => {
     const card = cardRef.current;
     const A = ghostA.current;
@@ -333,7 +320,7 @@ export function ProcedureMorphCard({
     draw();
   }, [draw, stats]);
 
-  // ---- laço da mola ----
+  // Laço da mola.
   const kick = React.useCallback(() => {
     const st = anim.current;
     if (st.raf) return;
